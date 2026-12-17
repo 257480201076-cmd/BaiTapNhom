@@ -14,7 +14,7 @@ void hienthimenu(){
   cout << "7.Xep thoi khoa bieu theo giang vien\n";
   cout << "8.Doi chien luoc xep lich\n";
   cout << "0.Thoat\n";
-  cout << "Nhap lua chon";
+  cout << "Nhap lua chon: ";
 }
 int nhapluachon(){
   string dong;
@@ -26,10 +26,10 @@ int nhapluachon(){
         return 0;
     }
     stringstream ss(dong);
-    if ((ss >> luachon)) && !(ss >> kytuthua) && luachon >=0 && luachon <=0){
+    if ((ss >> luachon) && !(ss >> kytuthua) && luachon >=0 && luachon <=8){
     return luachon;
     }
-    cout << "Nhap sai! Vui long nhap lại:";
+    cout << "Nhap sai! Vui long nhap lai:";
   }
 }
 void themphonghoc(){
@@ -47,22 +47,22 @@ void xeplopvaophong(){
 void kiemtraxungdot(){
   cout <<"Kiem tra xung dot\n";
 }
-void xeplichtheophong(){
-  cout <<"Xep lich theo phong\n";
+void xemlichtheophong(){
+  cout <<"Xem lich theo phong\n";
 }
-void xeplichtheogiangvien(){
-  cout <<"Xep lich theo giang vien\n";
+void xemlichtheogiangvien(){
+  cout <<"Xem lich theo giang vien\n";
 }
 void doichienluoc(){
   cout <<"Doi chien luoc xep lich\n";
 }
 
 int main() {
-    int luaChon;
+    int luachon;
 
     do {
         hienthimenu();
-        luaChon = nhapluachon();
+        luachon = nhapluachon();
 
         switch (luachon) {
             case 1:
