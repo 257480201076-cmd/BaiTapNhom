@@ -57,13 +57,46 @@ void doichienluoc(){
   cout <<"Doi chien luoc xep lich\n";
 }
 
-int main(){
-  int luachon;
+int main() {
+    int luaChon;
 
-  do{
-     hienthimenu();
-     luachon = nhapluachon();
+    do {
+        hienthimenu();
+        luaChon = nhapluachon();
 
-     switch (luachon){
+        switch (luachon) {
+            case 1:
+                themphonghoc();
+                break;
+            case 2:
+                themlophocphan();
+                break;
+            case 3:
+                themgiangvien();
+                break;
+            case 4:
+                xeplopvaophong();
+                break;
+            case 5:
+                kiemtraxungdot();
+                break;
+            case 6:
+                xemlichtheophong();
+                break;
+            case 7:
+                xemlichtheogiangvien();
+                break;
+            case 8:
+                doichienluoc();
+                break;
+            case 0:
+                cout << "Thoat chuong trinh!\n";
+                break;
+        }
+
+    } while (luachon != 0);
+
+    return 0;
+}
     
      
