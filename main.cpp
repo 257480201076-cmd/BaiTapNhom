@@ -1,0 +1,69 @@
+#include<iostream>
+#include<string>
+#include<sstream>
+using namespace std;
+
+void hienthimenu(){
+  cout << "\n===== QUAN LY THOI GIAN BIEU =====\n";
+  cout << "1.Them phong hoc\n";
+  cout << "2.Them lop hoc phan\n";
+  cout << "3.Them giang vien\n";
+  cout << "4.Xep lop vao phong\n";
+  cout << "5.Kiem tra xung dot\n";
+  cout << "6.Xep thoi khoa bieu theo phong\n";
+  cout << "7.Xep thoi khoa bieu theo giang vien\n";
+  cout << "8.Doi chien luoc xep lich\n";
+  cout << "0.Thoat\n";
+  cout << "Nhap lua chon";
+}
+int nhapluachon(){
+  string dong;
+  int luachon;
+  char kytuthua;
+
+  while(true){
+    if(!getline(cin, dong)){
+        return 0;
+    }
+    stringstream ss(dong);
+    if ((ss >> luachon)) && !(ss >> kytuthua) && luachon >=0 && luachon <=0){
+    return luachon;
+    }
+    cout << "Nhap sai! Vui long nhap lại:";
+  }
+}
+void themphonghoc(){
+  cout << "Them phong hoc\n";
+}
+void themlophocphan(){
+  cout << "Them lop hoc phan\n";
+}
+void themgiangvien(){
+  cout <<"Them giang vien\n";
+}
+void xeplopvaophong(){
+  cout <<"Xep lop vao phong\n";
+}
+void kiemtraxungdot(){
+  cout <<"Kiem tra xung dot\n";
+}
+void xeplichtheophong(){
+  cout <<"Xep lich theo phong\n";
+}
+void xeplichtheogiangvien(){
+  cout <<"Xep lich theo giang vien\n";
+}
+void doichienluoc(){
+  cout <<"Doi chien luoc xep lich\n";
+}
+
+int main(){
+  int luachon;
+
+  do{
+     hienthimenu();
+     luachon = nhapluachon();
+
+     switch (luachon){
+    
+     
