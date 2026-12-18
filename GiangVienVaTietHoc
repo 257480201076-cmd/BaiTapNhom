@@ -1,1 +1,2 @@
-class GiangVien
+#include<iostream>
+using namespace std;
