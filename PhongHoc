@@ -1,1 +1,144 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <memory>
+
+class PhongHoc {
+protected:
+    string maPhong;
+    string tenPhong;
+    double dientich;
+    int soChoNgoi;
+    string trangThai;
+ public:
+     PhongHoc(string ma, string ten, double dt, int cho) {
+            maPhong = ma;
+            tenPhong = ten;
+            dienTich = dt;
+            soChoNgoi = cho;
+            trangTHai = "Dang su dung";
+     }
+     Void capNhatTrangThai(string tt) {
+          trangThai = tt;
+     }
+     void capNhatTrangThai(bool tt){
+          trangThai = tt ? "Dang su dung":"Bao Tri";
+     }
+     virtual void xuatThongtin() {
+            cout << "\nMa phong: " << maPhong;
+            cout << "\nTen phong: " <<tenPhong;
+            cout << "\nDien Tich: " << dienTich;
+            cout << "\nSo cho ngoi: " << soChoNgoi;
+            cout << "\nTrang thai: " << trangThai;
+     }
+     virtual string loaiPhong() {
+            return "Phong hoc";
+      }
+     virtual ~PhongHoc(){
+};
+class PhongLYThuyet : public PhongHoc {
+private:
+    bool mayChieu;
+    string loaiBang;
+public:
+    PhongLyThuyet(string ma, string ten, double dt, int cho, bool mc, string bang)
+          : PhongHoc(ma, ten, dt, cho)
+    {
+          mayChieu: mc;
+          loaiBang = bang;
+     }
+     string loaiPhong() override {
+            return "Phong ly thuyet";
+     }
+     void xuatThongTin() override {
+        PhongHoc::xuatThongTin();
+        cout << "\nLoai phong: " << loaiPhong();
+        cout << "\nMay chieu: "
+             << (mayChieu ? "Co" : "khong");
+        cout << "\nLoai bang: " << loaiBang;
+     }
+};
+
+class PhongMay : public PhongHoc {
+protected:
+     int soMayTinh;
+     string heDieuHanh;
+public:
+    PhongMay(string ma, string ten, double dt, int cho, int may, string hd)
+       :PhongHoc (ma, ten, dt, cho)
+    {
+        soMayTinh = may;
+        heDieuHanh = hd;
+     }
+     string loaiPhong() override {
+            return "Phong may";
+    }
+    void xuatThongTin() override {
+         phonghoc::xuatThongTin();
+         cout <<"\nLoai phong: "<< loaiPhong();
+         cout <<"\nSo may tinh: "<< soMayTinh;
+         cout <<"\nHe dieu hanh: " << heDieuHanh;
+     }
+};
+
+class PhongMayChuyendung : public PhongMay {
+private:
+    string phanMem;
+    string mucDich;
+public:
+    PhongMayChuyenDung(string ma, string ten, double dt, int cho, int may, string hd, string pm, string md)
+         : PhongMay(ma, ten, dt, cho, may, hd)
+    {
+          phanMem = pm;
+          mucDich = md;
+    }
+    string loaiPhong() override {
+         return "Phong may chuyen dung";
+    }
+    void xuatThongTin() {
+         PhongMay::xuatThongTin();
+         cout << "\nLoai phong: " <<loaiPhong();
+         cout << "\nPhan mem: " <<phanMem;
+         cout << "\nMuc dich: " << mucDich;
+     }
+};
+
+class PhongThiNghiem : public PhongHoc {
+private:
+    string loaiThiNghiem;
+    int soThietBi;
+public:
+    PhongThiNghiem(string ma, string ten, double dt, int cho, string tn, int tb)
+          : PhongHoc(ma, ten, dt, cho)
+    {
+          loaiThiNghiem = tn;
+          soThietBi = tb;
+     }
+     string loaiPhong() override {
+            return "Phong Thi Nghiem";
+     }
+
+     void xuatThongTin() override {
+          PhongHoc::xuatThongTin();
+          cout << "\nLoai Phong: " <<loaiPhong();
+          cout <<"\nLoaithi nghiem: " << loaiThiNghiem;
+          cout << "\nSo thiet bi: " << soThietBi;
+     }
+};
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
