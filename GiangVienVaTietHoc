@@ -1,2 +1,28 @@
 #include<iostream>
+#include<string>
 using namespace std;
+class GiangVien {
+private:
+  string maGV, hoTen, boMon;
+public:
+  GiangVien(string ma, string ten, string bm) {
+      maGV = ma;
+      hoTen = ten;
+      boMon = bm;
+  }
+
+  string getMaGV() const { return maGV; }
+  string getHoTen() const { return hoTen; }
+  string getBoMon() const { return boMon; }
+};
+
+class TietHoc {
+private:
+  int thu, tiet;
+public:
+  TietHoc(int t=2, int ti=1){
+      thu = t;
+      tiet = ti;
+  }
+  int getThu() const { return thu; }
+  int getTiet() const { return tiet;}
