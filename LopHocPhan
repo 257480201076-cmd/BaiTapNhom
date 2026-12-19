@@ -1,4 +1,5 @@
 #include<iostream>
+#include<string>
 using namespace std;
 class LopHocPhan {
 protected:
@@ -18,7 +19,7 @@ public:
 	virtual bool thucHanh() const = 0;
 	
 	template <class T>
-	bool KiemTraXep(const T& phong) const{
+	bool kiemTraXep(const T& phong) const{
 		if (siSo <= phong.getSucChua() &&
 			phong.phuHop(thucHanh())) {
 				return true;
