@@ -5,35 +5,107 @@ class GiangVien {
 private:
   string maGV, hoTen, boMon;
 public:
-  GiangVien(string ma, string ten, string bm) {
-      maGV = ma;
-      hoTen = ten;
-      boMon = bm;
-  }
+  void nhapGV() {
+      cout << "Nhap ma giang vien: ";
+      getline(cin, maGV);
+
+      cout << "Nhap ho ten giang vien: ";
+      getline(cin, hoTen);
+
+      cout << "Nhap bo mon: ";
+      getline(cin, boMon);
 
   string getMaGV() const { return maGV; }
   string getHoTen() const { return hoTen; }
   string getBoMon() const { return boMon; }
+
+void hienThi() {
+    cout << "Ma giang vien: " << maGV << endl;
+    cout << "Ho ten: " << hoTen << endl;
+    cout << "Bo mon: " << boMon << endl;
+    }
 };
 
 class TietHoc {
 private:
   int thu, tiet;
 public:
-  TietHoc(int t=2, int ti=1){
-      thu = t;
-      tiet = ti;
+  void nhapTiethoc() {
+      cout << "Nhap thu: ";
+      cin >> thu;
+
+      cout << "Nhap tiet hoc: ";
+      cin >> tiet;
+
+      while (thu < 2 || thu > 7 || tiet < 1) {
+          cout << "Thong tin khong hop le. Nhap lai!" << endl;
+
+          cout << "Nhap thu: ";
+          cin >> thu;
+
+          cout << "Nhap tiet hoc: ";
+          cin >> tiet;
+      }
   }
+  
   int getThu() const { return thu; }
   int getTiet() const { return tiet;}
 
-  bool operator==(const TietHoc& t) const {
-      return thu == t.thu && tiet == t.tiet;
+  bool operator==(TietHoc t) {
+      if (thu == t.thu && tiet == t.tiet)
+          return true;
+      else
+          return false;
   }
 
-  bool operator<(const TietHoc& t) const {
-      if (thu != t.thu)
-          return thu < t.thu;
-      return tiet < t.tiet;
+  bool operator<(TietHoc t) {
+      if (thu < t.thu)
+          return true;
+      if (thu == t.thu && tiet < t.tiet)
+          return true;
+
+      return false
   }
-}
+
+  void hienThi() {
+      cout << "Thu " << thu
+            << ", tiet " << tiet << endl;
+};
+
+int main() {
+  GiangVien gv;
+  TietHoc t1, t2;
+
+  cout << "===== NHAP THONG TIN GIANG VIEN =====" << endl;
+  gv.nhapGV();
+
+  cout << "\n===== NHAP THONG TIN TIET HOC =====" << endl;
+  t1.nhapTietHoc();
+
+  cout << "\n===== NHAP TIET HOC THU HAI =====" << endl;
+  t2.nhapTietHoc();
+
+  cout << "\n===== THONG TIN GIANG VIEN =====" << endl;
+  gv.hienThi();
+
+  cout << "\n===== THONG TIN TIET HOC =====" << endl;
+  cout << "Tiet hoc 1: ";
+  t1.hienThi();
+
+  cout << "Tiet hoc 2: ";
+  t2.hienThi();
+
+  cout << "\n===== KIEM TRA TOAN TU == =====" << endl;
+    if (t1 == t2)
+        cout << "Hai tiet hoc trung nhau." << endl;
+    else
+        cout << "Hai tiet hoc khong trung nhau." << endl;
+
+    cout << "\n===== KIEM TRA TOAN TU < =====" << endl;
+    if (t1 < t2)
+        cout << "Tiet hoc 1 dien ra truoc tiet hoc 2." << endl;
+    else
+        cout << "Tiet hoc 1 khong dien ra truoc tiet hoc 2." << endl;
+
+    return 0;
+} 
