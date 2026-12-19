@@ -23,8 +23,8 @@ struct LichHoc {
 // ========================================
 bool phongBiTrung(const vector<LichHoc>& lich,
                   string maPhong, TietHoc tiet) {
-    for (const auto& x : lich) {
-        if (x.phong->getMaPhong() == maPhong
+    for(const auto& x : lich) {
+        if(x.phong->getMaPhong() == maPhong
             && x.tiet == tiet)
             return true;
     }
@@ -57,35 +57,35 @@ public:
         const vector<unique_ptr<LopHocPhan>>& dsLop,
         const vector<unique_ptr<PhongHoc>>& dsPhong,
         vector<LichHoc>& lich
-    ) override {
+    ) override{
         lich.clear();
-        for (const auto& lop : dsLop) {
+        for(const auto& lop : dsLop) {
             const PhongHoc* phongTotNhat = nullptr;
             TietHoc tietTotNhat;
             int minDu = numeric_limits<int>::max();
             for (const auto& p : dsPhong) {
                 // Kiem tra phong phu hop
-                if (!lop->kiemTraXep(*p, TietHoc()))
+                if(!lop->kiemTraXep(*p, TietHoc()))
                     continue;
-                for (const auto& t : lop->getDsTiet()) {
+                for(const auto& t : lop->getDsTiet()) {
                     // Kiem tra xung dot
-                    if (phongBiTrung(
+                    if(phongBiTrung(
                         lich, p->getMaPhong(), t))
                         continue;
-                    if (giangVienBiTrung(
+                    if(giangVienBiTrung(
                         lich, lop->getMaGV(), t))
                         continue;
                     // Chon phong du it cho nhat
                     int du = p->getSucChua()
                            - lop->getSoSV();
-                    if (du < minDu) {
+                    if(du < minDu) {
                         minDu = du;
                         phongTotNhat = p.get();
                         tietTotNhat = t;
                     }
                 }
             }
-            if (phongTotNhat != nullptr) {
+            if(phongTotNhat != nullptr) {
                 lich.emplace_back(
                     lop.get(),
                     phongTotNhat,
@@ -107,30 +107,30 @@ public:
         vector<LichHoc>& lich
     ) override {
         lich.clear();
-        for (const auto& lop : dsLop) {
+        for(const auto& lop : dsLop) {
             bool daXep = false;
             // Uu tien tiet giang vien chua co lich
-            for (const auto& t : lop->getDsTiet()) {
-                if (giangVienBiTrung(
+            for(const auto& t : lop->getDsTiet()) {
+                if(giangVienBiTrung(
                     lich, lop->getMaGV(), t))
                     continue;
                 const PhongHoc* phongTotNhat = nullptr;
                 int minDu = numeric_limits<int>::max();
-                for (const auto& p : dsPhong) {
+                for(const auto& p : dsPhong) {
 
-                    if (!lop->kiemTraXep(*p, t))
+                    if(!lop->kiemTraXep(*p, t))
                         continue;
-                    if (phongBiTrung(
+                    if(phongBiTrung(
                         lich, p->getMaPhong(), t))
                         continue;
                     int du = p->getSucChua()
                            - lop->getSoSV();
-                    if (du < minDu) {
+                    if(du < minDu) {
                         minDu = du;
                         phongTotNhat = p.get();
                     }
                 }
-                if (phongTotNhat != nullptr) {
+                if(phongTotNhat != nullptr) {
                     lich.emplace_back(
                         lop.get(),
                         phongTotNhat,
@@ -140,7 +140,7 @@ public:
                     break;
                 }
             }
-            if (!daXep) {
+            if(!daXep) {
                 cout << "Khong xep duoc lop: "
                      << lop->getMaLop() << endl;
             }
@@ -162,7 +162,7 @@ public:
         const vector<unique_ptr<PhongHoc>>& dsPhong,
         vector<LichHoc>& lich
     ) {
-        if (chienLuoc == nullptr) {
+        if(chienLuoc == nullptr) {
             cout << "Chua chon chien luoc xep lich!\n";
             return;
         }
@@ -171,11 +171,11 @@ public:
 };
 void hienThiLich(const vector<LichHoc>& lich) {
     cout << "\n========== KET QUA XEP LICH ==========\n";
-    if (lich.empty()) {
+    if(lich.empty()) {
         cout << "Chua co lich hoc!\n";
         return;
     }
-    for (const auto& x : lich) {
+    for(const auto& x : lich) {
         cout << "\nMa lop: " << x.lop->getMaLop();
         cout << "\nTen lop: " << x.lop->getTenLop();
         cout << "\nGiang vien: " << x.lop->getMaGV();
