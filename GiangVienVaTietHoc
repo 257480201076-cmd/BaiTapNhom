@@ -26,3 +26,14 @@ public:
   }
   int getThu() const { return thu; }
   int getTiet() const { return tiet;}
+
+  bool operator==(const TietHoc& t) const {
+      return thu == t.thu && tiet == t.tiet;
+  }
+
+  bool operator<(const TietHoc& t) const {
+      if (thu != t.thu)
+          return thu < t.thu;
+      return tiet < t.tiet;
+  }
+}
