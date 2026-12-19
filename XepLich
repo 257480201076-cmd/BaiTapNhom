@@ -32,8 +32,8 @@ bool phongBiTrung(const vector<LichHoc>& lich,
 }
 bool giangVienBiTrung(const vector<LichHoc>& lich,
                       string maGV, TietHoc tiet) {
-    for (const auto& x : lich) {
-        if (x.lop->getMaGV() == maGV
+    for(const auto& x : lich) {
+        if(x.lop->getMaGV() == maGV
             && x.tiet == tiet)
             return true;
     }
