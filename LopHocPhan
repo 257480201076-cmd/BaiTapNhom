@@ -2,6 +2,107 @@
 using namespace std;
 class LopHocPhan {
 protected:
-  string maLop;
-  string tenLop;
-  string maGV;
+	string maLop;
+	string tenLop;
+	string maGV;
+	int siSo;
+	int tiet;
+public:
+	LopHocPhan(string ma, string ten, string gv, int ss, int t) {
+		maLop = ma;
+		tenLop = ten;
+		maGV = gv;
+		siSo = ss;
+		tiet = t;
+	}
+	virtual bool thucHanh() const = 0;
+	
+	template <class T>
+	bool KiemTraXep(const T& phong) const{
+		if (siSo <= phong.getSucChua() &&
+			phong.phuHop(thucHanh())) {
+				return true;
+			}
+			return false;
+	}
+	void hienthi(){
+		cout << "Ma lop: " << maLop << endl;
+		cout << "Ten lop: " << tenLop << endl;
+		cout << " Ma giang vien: " << maGV << endl;
+		cout << "Si so: " << siSo << endl;
+		cout << "Tiet hoc: " << tiet << endl;
+	}
+};
+
+class LopLyThuyet : public LopHocPhan {
+public:
+	LopLyThuyet(string ma, string ten, string gv, int ss, int t)
+		: LopHocPhan(ma, ten, gv, ss, t) {
+	}
+	
+	bool thucHanh() const override {
+		return false;
+	}
+};
+class LopThucHanh : public LopHocPhan {
+public:
+	LopThucHanh(string ma, string ten, string gv, int ss, int t)
+		: LopHocPhan(ma, ten, gv, ss, t) {
+	}
+	
+	bool thucHanh() const override {
+		return true;
+	}
+};
+int main() {
+	string ma, ten, gv;
+	int ss, tiet;
+	
+	cout << "===== NHAP LOP LY THUYET =====" << endl;
+	
+	cout << "Nhap ma lop: ";
+	cin >> ma;
+	
+	cout << "Nhap ten lop: ";
+	cin.ignore();
+	getline(cin, ten);
+	
+	cout << "Nhap ma giang vien: ";
+	cin >> gv;
+	
+	cout << "Nhap si so: ";
+	cin >> ss;
+	
+	cout << "Nhap tiet hoc: ";
+	cin >> tiet;
+	
+	LopLyThuyet lt(ma, ten, gv, ss, tiet);
+		
+	cout << "===== LOP THUC HANH =====" << endl;
+	
+	cout << "Nhap ma lop: ";
+	cin >> ma;
+	
+	cout << "Nhap ten lop: ";
+	cin.ignore();
+	getline(cin, ten);
+	
+	cout << "Nhap ma giang vien: ";
+	cin >> gv;
+	
+	cout << "Nhap si so: ";
+	cin >> ss;
+	
+	cout << "Nhap tiet hoc: ";
+	cin >> tiet;
+	
+	LopThucHanh th(ma, ten, gv, ss, tiet);
+	
+	cout << "\n===== LOP LY THUYET =====" << endl;
+	lt.hienthi();
+	
+	cout << "\n===== LOP THUC HANH =====" << endl;
+	th.hienthi();
+	
+	return 0;
+}
