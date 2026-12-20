@@ -8,8 +8,6 @@ Chương trình quản lý phòng học, lớp học phần, giảng viên và h
 
 ### 2. Thành viên nhóm
 
-### 2. Thành viên nhóm
-
 - Hải Anh: Xây dựng các lớp phòng học.
 - Nguyệt Minh: Xây dựng các lớp học phần.
 - Phương Trang: Xây dựng lớp giảng viên và tiết học.
