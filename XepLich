@@ -180,8 +180,8 @@ void hienThiLich(const vector<LichHoc>& lich) {
         cout << "\nTen lop: " << x.lop->getTenLop();
         cout << "\nGiang vien: " << x.lop->getMaGV();
         cout << "\nPhong: " << x.phong->getMaPhong();
-        cout << "\nThu: " << x.tiet.ngay;
-        cout << "\nTiet: " << x.tiet.tiet;
+        cout << "\nThu: " << x.tiet.getThu();
+        cout << "\nTiet: " << x.tiet.getTiet();
         cout << "\n-----------------------------\n";
     }
 }
