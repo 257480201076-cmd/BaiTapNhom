@@ -14,6 +14,7 @@ public:
 
       cout << "Nhap bo mon: ";
       getline(cin, boMon);
+  };
 
   string getMaGV() const { return maGV; }
   string getHoTen() const { return hoTen; }
@@ -47,6 +48,7 @@ public:
           cin >> tiet;
       }
   }
+}
   
   int getThu() const { return thu; }
   int getTiet() const { return tiet;}
@@ -64,7 +66,7 @@ public:
       if (thu == t.thu && tiet < t.tiet)
           return true;
 
-      return false
+      return false;
   }
 
   void hienThi() {
@@ -80,10 +82,10 @@ int main() {
   gv.nhapGV();
 
   cout << "\n===== NHAP THONG TIN TIET HOC =====" << endl;
-  t1.nhapTietHoc();
+  t1.nhapTiethoc();
 
   cout << "\n===== NHAP TIET HOC THU HAI =====" << endl;
-  t2.nhapTietHoc();
+  t2.nhapTiethoc();
 
   cout << "\n===== THONG TIN GIANG VIEN =====" << endl;
   gv.hienThi();
