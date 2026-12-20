@@ -7,7 +7,7 @@
 #include <limits>
 #include "PhongHoc.h"
 #include "LopHocPhan.h"
-#include "TietHoc.h"
+#include "GiangVienTietHoc.h"
 using namespace std;
 // ========================================
 // 1. LOP LUU KET QUA XEP LICH
