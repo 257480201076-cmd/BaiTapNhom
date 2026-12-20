@@ -33,26 +33,21 @@ public:
     string getMaLop() const {
         return maLop;
     }
-
     string getTenLop() const {
         return tenLop;
     }
-
     string getMaGV() const {
         return maGV;
     }
-
     int getSoSV() const {
         return siSo;
     }
-
     const vector<TietHoc>& getDsTiet() const {
         return dsTiet;
     }
 
     // Ham ao thuan tuy
     virtual bool thucHanh() const = 0;
-
     virtual string loaiLop() const = 0;
 
     // Template Method: kiem tra xep lich
@@ -65,7 +60,6 @@ public:
         // Kiem tra loai phong va trang thai
         if (!phong.phuHopVoi(*this))
             return false;
-
         return true;
     }
 
@@ -76,7 +70,6 @@ public:
         cout << "\nMa giang vien: " << maGV;
         cout << "\nSi so: " << siSo;
         cout << "\nLoai lop: " << loaiLop();
-
         cout << "\nDanh sach tiet hoc kha dung:\n";
 
         for (const auto& t : dsTiet) {
@@ -101,7 +94,6 @@ public:
     bool thucHanh() const override {
         return false;
     }
-
     string loaiLop() const override {
         return "Lop ly thuyet";
     }
@@ -120,7 +112,6 @@ public:
     bool thucHanh() const override {
         return true;
     }
-
     string loaiLop() const override {
         return "Lop thuc hanh";
     }
@@ -133,7 +124,7 @@ public:
 // Phong ly thuyet chi nhan lop ly thuyet
 inline bool PhongLyThuyet::phuHopVoi(
     const LopHocPhan& lop) const {
-
+    
     return trangThai == "Dang su dung" 
         && !lop.thucHanh();
 }
