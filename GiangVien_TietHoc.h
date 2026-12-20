@@ -1,6 +1,5 @@
 #ifndef GIANGVIEN_TIETHOC_H
 #define GIANGVIEN_TIETHOC_H
-
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -13,7 +12,6 @@ using namespace std;
 class GiangVien {
 private:
     string maGV, hoTen, boMon;
-
 public:
     void nhapGV() {
         do {
@@ -47,17 +45,11 @@ public:
         } while (cin);
     }
 
-    string getMaGV() const {
-        return maGV;
-    }
+    string getMaGV() const { return maGV; }
 
-    string getHoTen() const {
-        return hoTen;
-    }
+    string getHoTen() const { return hoTen; }
 
-    string getBoMon() const {
-        return boMon;
-    }
+    string getBoMon() const { return boMon }
 
     void hienThi() const {
         cout << "Ma giang vien: " << maGV << endl;
@@ -73,7 +65,6 @@ public:
 class TietHoc {
 private:
     int thu, tiet;
-
 public:
     // Ham tao
     TietHoc(int th = 2, int t = 1)
