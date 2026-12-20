@@ -9,9 +9,7 @@ using namespace std;
 
 class LopHocPhan;
 
-// ========================================
 // 1. LOP TRUU TUONG PHONG HOC
-// ========================================
 
 class PhongHoc {
 protected:
@@ -75,9 +73,8 @@ public:
     virtual ~PhongHoc() {}
 };
 
-// ========================================
 // 2. LOP PHONG LY THUYET
-// ========================================
+
 
 class PhongLyThuyet : public PhongHoc {
 private:
@@ -112,9 +109,9 @@ public:
     }
 };
 
-// ========================================
+
 // 3. LOP PHONG MAY
-// ========================================
+
 
 class PhongMay : public PhongHoc {
 protected:
@@ -147,9 +144,8 @@ public:
     }
 };
 
-// ========================================
+
 // 4. LOP PHONG MAY CHUYEN DUNG
-// ========================================
 
 class PhongMayChuyenDung : public PhongMay {
 private:
@@ -180,9 +176,9 @@ public:
     }
 };
 
-// ========================================
+
 // 5. LOP PHONG THI NGHIEM
-// ========================================
+
 
 class PhongThiNghiem : public PhongHoc {
 private:
