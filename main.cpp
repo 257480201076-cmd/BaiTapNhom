@@ -4,6 +4,7 @@
 #include <memory>
 #include <sstream>
 #include <cmath>
+#include <cstdlib>
 
 #include "PhongHoc.h"
 #include "LopHocPhan.h"
