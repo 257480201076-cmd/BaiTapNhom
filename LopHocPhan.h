@@ -134,21 +134,24 @@ public:
 inline bool PhongLyThuyet::phuHopVoi(
     const LopHocPhan& lop) const {
 
-    return trangThai == "Dang su dung" && !lop.thucHanh();
+    return trangThai == "Dang su dung" 
+        && !lop.thucHanh();
 }
 
 // Phong may chi nhan lop thuc hanh
 inline bool PhongMay::phuHopVoi(
     const LopHocPhan& lop) const {
 
-    return trangThai == "Dang su dung" && lop.thucHanh();
+    return trangThai == "Dang su dung"
+        && lop.thucHanh();
 }
 
 // Phong thi nghiem chi nhan lop thuc hanh
 inline bool PhongThiNghiem::phuHopVoi(
     const LopHocPhan& lop) const {
 
-    return trangThai == "Dang su dung" && lop.thucHanh();
+    return trangThai == "Dang su dung"
+        && lop.thucHanh();
 }
 
 #endif
