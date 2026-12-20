@@ -1,188 +1,284 @@
+
 #include <iostream>
 #include <vector>
-#include <memory>
-#include <limits>
+#include <string>
 using namespace std;
-// ========================================
+
+// ===================================
 // 1. LOP LUU KET QUA XEP LICH
-// ========================================
-struct LichHoc {
-    const LopHocPhan* lop;
-    const PhongHoc* phong;
+// ===================================
+
+class LichHoc {
+public:
+    LopHocPhan* lop;
+    PhongHoc* phong;
     TietHoc tiet;
-    LichHoc(const LopHocPhan* l,
-            const PhongHoc* p,
-            TietHoc t) {
+
+    LichHoc(LopHocPhan* l, PhongHoc* p, TietHoc t) {
         lop = l;
         phong = p;
         tiet = t;
     }
 };
-// ========================================
-// 2. KIEM TRA XUNG DOT
-// ========================================
-bool phongBiTrung(const vector<LichHoc>& lich,
-                  string maPhong, TietHoc tiet) {
-    for(const auto& x : lich) {
-        if(x.phong->getMaPhong() == maPhong
-            && x.tiet == tiet)
+
+// ===================================
+// 2. KIEM TRA XUNG DOT PHONG
+// ===================================
+
+bool kiemTraTrungPhong(vector<LichHoc> lich,
+                       string maPhong, TietHoc tiet) {
+    for (int i = 0; i < lich.size(); i++) {
+        if (lich[i].phong->getMaPhong() == maPhong &&
+            lich[i].tiet == tiet) {
             return true;
+        }
     }
     return false;
 }
-bool giangVienBiTrung(const vector<LichHoc>& lich,
-                      string maGV, TietHoc tiet) {
-    for(const auto& x : lich) {
-        if(x.lop->getMaGV() == maGV
-            && x.tiet == tiet)
+
+// ===================================
+// 3. KIEM TRA XUNG DOT GIANG VIEN
+// ===================================
+
+bool kiemTraTrungGV(vector<LichHoc> lich,
+                    string maGV, TietHoc tiet) {
+    for (int i = 0; i < lich.size(); i++) {
+        if (lich[i].lop->getMaGV() == maGV &&
+            lich[i].tiet == tiet) {
             return true;
+        }
     }
     return false;
 }
-// ========================================
-// 3. LOP GIAO DIEN STRATEGY
-// ========================================
+
+// ===================================
+// 4. LOP CHA CHIEN LUOC XEP LICH
+// ===================================
+
 class ChienLuocXepLich {
 public:
     virtual void xepLich(
-        const vector<unique_ptr<LopHocPhan>>& dsLop,
-        const vector<unique_ptr<PhongHoc>>& dsPhong,
+        vector<LopHocPhan>& dsLop,
+        vector<PhongHoc*>& dsPhong,
         vector<LichHoc>& lich
     ) = 0;
+
     virtual ~ChienLuocXepLich() {}
 };
+
+// ===================================
+// 5. CHIEN LUOC UU TIEN PHONG
+// ===================================
+
 class UuTienPhong : public ChienLuocXepLich {
 public:
     void xepLich(
-        const vector<unique_ptr<LopHocPhan>>& dsLop,
-        const vector<unique_ptr<PhongHoc>>& dsPhong,
+        vector<LopHocPhan>& dsLop,
+        vector<PhongHoc*>& dsPhong,
         vector<LichHoc>& lich
-    ) override{
+    ) override {
+
         lich.clear();
-        for(const auto& lop : dsLop) {
-            const PhongHoc* phongTotNhat = nullptr;
-            TietHoc tietTotNhat;
-            int minDu = numeric_limits<int>::max();
-            for (const auto& p : dsPhong) {
-                // Kiem tra phong phu hop
-                if(!lop->kiemTraXep(*p, TietHoc()))
+
+        for (int i = 0; i < dsLop.size(); i++) {
+
+            int viTriPhong = -1;
+            int viTriTiet = -1;
+            int minDu = 999999;
+
+            vector<TietHoc> dsTiet = dsLop[i].getDsTiet();
+
+            for (int j = 0; j < dsPhong.size(); j++) {
+
+                if (!dsLop[i].phuHopVoi(*dsPhong[j]))
                     continue;
-                for(const auto& t : lop->getDsTiet()) {
-                    // Kiem tra xung dot
-                    if(phongBiTrung(
-                        lich, p->getMaPhong(), t))
+
+                if (dsPhong[j]->getSucChua()
+                    < dsLop[i].getSoSV())
+                    continue;
+
+                for (int k = 0; k < dsTiet.size(); k++) {
+
+                    if (kiemTraTrungPhong(
+                        lich, dsPhong[j]->getMaPhong(),
+                        dsTiet[k]))
                         continue;
-                    if(giangVienBiTrung(
-                        lich, lop->getMaGV(), t))
+
+                    if (kiemTraTrungGV(
+                        lich, dsLop[i].getMaGV(),
+                        dsTiet[k]))
                         continue;
-                    // Chon phong du it cho nhat
-                    int du = p->getSucChua()
-                           - lop->getSoSV();
-                    if(du < minDu) {
+
+                    int du = dsPhong[j]->getSucChua()
+                           - dsLop[i].getSoSV();
+
+                    if (du < minDu) {
                         minDu = du;
-                        phongTotNhat = p.get();
-                        tietTotNhat = t;
+                        viTriPhong = j;
+                        viTriTiet = k;
                     }
                 }
             }
-            if(phongTotNhat != nullptr) {
-                lich.emplace_back(
-                    lop.get(),
-                    phongTotNhat,
-                    tietTotNhat
+
+            if (viTriPhong != -1) {
+                lich.push_back(
+                    LichHoc(
+                        &dsLop[i],
+                        dsPhong[viTriPhong],
+                        dsTiet[viTriTiet]
+                    )
                 );
             }
             else {
-                cout << "Khong xep duoc lop: "
-                     << lop->getMaLop() << endl;
+                cout << "Khong xep duoc lop "
+                     << dsLop[i].getMaLop() << endl;
             }
         }
     }
 };
+
+// ===================================
+// 6. CHIEN LUOC UU TIEN GIANG VIEN
+// ===================================
+
 class UuTienGiangVien : public ChienLuocXepLich {
 public:
     void xepLich(
-        const vector<unique_ptr<LopHocPhan>>& dsLop,
-        const vector<unique_ptr<PhongHoc>>& dsPhong,
+        vector<LopHocPhan>& dsLop,
+        vector<PhongHoc*>& dsPhong,
         vector<LichHoc>& lich
     ) override {
-        lich.clear();
-        for(const auto& lop : dsLop) {
-            bool daXep = false;
-            // Uu tien tiet giang vien chua co lich
-            for(const auto& t : lop->getDsTiet()) {
-                if(giangVienBiTrung(
-                    lich, lop->getMaGV(), t))
-                    continue;
-                const PhongHoc* phongTotNhat = nullptr;
-                int minDu = numeric_limits<int>::max();
-                for(const auto& p : dsPhong) {
 
-                    if(!lop->kiemTraXep(*p, t))
+        lich.clear();
+
+        for (int i = 0; i < dsLop.size(); i++) {
+
+            bool daXep = false;
+
+            vector<TietHoc> dsTiet = dsLop[i].getDsTiet();
+
+            for (int j = 0; j < dsTiet.size(); j++) {
+
+                // Kiem tra giang vien co ban khong
+                if (kiemTraTrungGV(
+                    lich, dsLop[i].getMaGV(),
+                    dsTiet[j]))
+                    continue;
+
+                int viTriPhong = -1;
+                int minDu = 999999;
+
+                // Tim phong phu hop
+                for (int k = 0; k < dsPhong.size(); k++) {
+
+                    if (!dsLop[i].phuHopVoi(*dsPhong[k]))
                         continue;
-                    if(phongBiTrung(
-                        lich, p->getMaPhong(), t))
+
+                    if (dsPhong[k]->getSucChua()
+                        < dsLop[i].getSoSV())
                         continue;
-                    int du = p->getSucChua()
-                           - lop->getSoSV();
-                    if(du < minDu) {
+
+                    if (kiemTraTrungPhong(
+                        lich, dsPhong[k]->getMaPhong(),
+                        dsTiet[j]))
+                        continue;
+
+                    int du = dsPhong[k]->getSucChua()
+                           - dsLop[i].getSoSV();
+
+                    if (du < minDu) {
                         minDu = du;
-                        phongTotNhat = p.get();
+                        viTriPhong = k;
                     }
                 }
-                if(phongTotNhat != nullptr) {
-                    lich.emplace_back(
-                        lop.get(),
-                        phongTotNhat,
-                        t
+
+                if (viTriPhong != -1) {
+
+                    lich.push_back(
+                        LichHoc(
+                            &dsLop[i],
+                            dsPhong[viTriPhong],
+                            dsTiet[j]
+                        )
                     );
+
                     daXep = true;
                     break;
                 }
             }
-            if(!daXep) {
-                cout << "Khong xep duoc lop: "
-                     << lop->getMaLop() << endl;
+
+            if (!daXep) {
+                cout << "Khong xep duoc lop "
+                     << dsLop[i].getMaLop() << endl;
             }
         }
     }
 };
+
+// ===================================
+// 7. LOP XEP LICH
+// ===================================
+
 class XepLich {
 private:
     ChienLuocXepLich* chienLuoc;
+
 public:
     XepLich() {
-        chienLuoc = nullptr;
+        chienLuoc = NULL;
     }
-    void thaydoiChienLuoc(ChienLuocXepLich* cl) {
+
+    void setChienLuoc(ChienLuocXepLich* cl) {
         chienLuoc = cl;
     }
+
     void thucHienXepLich(
-        const vector<unique_ptr<LopHocPhan>>& dsLop,
-        const vector<unique_ptr<PhongHoc>>& dsPhong,
+        vector<LopHocPhan>& dsLop,
+        vector<PhongHoc*>& dsPhong,
         vector<LichHoc>& lich
     ) {
-        if(chienLuoc == nullptr) {
-            cout << "Chua chon chien luoc xep lich!\n";
+        if (chienLuoc == NULL) {
+            cout << "Chua chon chien luoc xep lich!";
             return;
         }
+
         chienLuoc->xepLich(dsLop, dsPhong, lich);
     }
 };
-void hienThiLich(const vector<LichHoc>& lich) {
-    cout << "\n========== KET QUA XEP LICH ==========\n";
-    if(lich.empty()) {
-        cout << "Chua co lich hoc!\n";
+
+// ===================================
+// 8. HIEN THI KET QUA
+// ===================================
+
+void hienThiLich(vector<LichHoc> lich) {
+
+    cout << "\n===== KET QUA XEP LICH =====\n";
+
+    if (lich.size() == 0) {
+        cout << "Chua co lich hoc!";
         return;
     }
-    for(const auto& x : lich) {
-        cout << "\nMa lop: " << x.lop->getMaLop();
-        cout << "\nTen lop: " << x.lop->getTenLop();
-        cout << "\nGiang vien: " << x.lop->getMaGV();
-        cout << "\nPhong: " << x.phong->getMaPhong();
-        cout << "\nThu: " << x.tiet.getThu();
-        cout << "\nTiet: " << x.tiet.getTiet();
-        cout << "\n-----------------------------\n";
+
+    for (int i = 0; i < lich.size(); i++) {
+
+        cout << "\nMa lop: "
+             << lich[i].lop->getMaLop();
+
+        cout << "\nTen lop: "
+             << lich[i].lop->getTenLop();
+
+        cout << "\nGiang vien: "
+             << lich[i].lop->getMaGV();
+
+        cout << "\nPhong: "
+             << lich[i].phong->getMaPhong();
+
+        cout << "\nThu: "
+             << lich[i].tiet.ngay;
+
+        cout << "\nTiet: "
+             << lich[i].tiet.tiet;
+
+        cout << "\n-----------------------\n";
     }
 }
-
