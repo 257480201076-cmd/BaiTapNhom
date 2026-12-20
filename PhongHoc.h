@@ -116,7 +116,7 @@ public:
 // 3. LOP PHONG MAY
 // ========================================
 
-class PhongMay : public PhongHoc {
+class PhongMay : public PhongLyThuyet {
 protected:
     int soMayTinh;
     string heDieuHanh;
@@ -125,7 +125,8 @@ public:
     PhongMay(string ma, string ten,
              double dt, int cho,
              int may, string hd)
-        : PhongHoc(ma, ten, dt, cho),
+        : PhongLyThuyet(ma, ten, dt, cho,
+                        false, "Khong ap dung"),
           soMayTinh(may), heDieuHanh(hd) {}
 
     int sucChua() const override {
