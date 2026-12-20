@@ -8,13 +8,13 @@ Chương trình quản lý phòng học, lớp học phần, giảng viên và h
 
 ### 2. Thành viên nhóm
 
-| Thành viên | Nhiệm vụ |
+### 2. Thành viên nhóm
 
-| Hải Anh | Xây dựng các lớp phòng học |
-| Nguyệt Minh | Xây dựng các lớp học phần |
-| Phương Trang | Xây dựng lớp giảng viên và tiết học |
-| Hải Yến | Xây dựng chiến lược xếp lịch |
-| Hoàng Ngọc Trâm | Quản lý lịch, menu và tích hợp chương trình |
+- Hải Anh: Xây dựng các lớp phòng học.
+- Nguyệt Minh: Xây dựng các lớp học phần.
+- Phương Trang: Xây dựng lớp giảng viên và tiết học.
+- Hải Yến: Xây dựng chiến lược xếp lịch.
+- Hoàng Ngọc Trâm: Quản lý lịch, menu và tích hợp chương trình.
 
 ### 3. Chức năng chương trình
 
