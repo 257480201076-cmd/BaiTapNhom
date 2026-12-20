@@ -33,21 +33,26 @@ public:
     string getMaLop() const {
         return maLop;
     }
+
     string getTenLop() const {
         return tenLop;
     }
+
     string getMaGV() const {
         return maGV;
     }
+
     int getSoSV() const {
         return siSo;
     }
+
     const vector<TietHoc>& getDsTiet() const {
         return dsTiet;
     }
 
     // Ham ao thuan tuy
     virtual bool thucHanh() const = 0;
+
     virtual string loaiLop() const = 0;
 
     // Template Method: kiem tra xep lich
@@ -60,6 +65,7 @@ public:
         // Kiem tra loai phong va trang thai
         if (!phong.phuHopVoi(*this))
             return false;
+
         return true;
     }
 
@@ -70,6 +76,7 @@ public:
         cout << "\nMa giang vien: " << maGV;
         cout << "\nSi so: " << siSo;
         cout << "\nLoai lop: " << loaiLop();
+
         cout << "\nDanh sach tiet hoc kha dung:\n";
 
         for (const auto& t : dsTiet) {
@@ -94,6 +101,7 @@ public:
     bool thucHanh() const override {
         return false;
     }
+
     string loaiLop() const override {
         return "Lop ly thuyet";
     }
@@ -103,15 +111,16 @@ public:
 // 3. LOP HOC PHAN THUC HANH
 // ========================================
 
-class LopThucHanh : public LopHocPhan {
+class LopThucHanh : public LopLyThuyet {
 public:
     LopThucHanh(string ma, string ten, string gv,
                 int ss, const vector<TietHoc>& dt)
-        : LopHocPhan(ma, ten, gv, ss, dt) {}
+        : LopLyThuyet(ma, ten, gv, ss, dt) {}
 
     bool thucHanh() const override {
         return true;
     }
+
     string loaiLop() const override {
         return "Lop thuc hanh";
     }
@@ -124,9 +133,9 @@ public:
 // Phong ly thuyet chi nhan lop ly thuyet
 inline bool PhongLyThuyet::phuHopVoi(
     const LopHocPhan& lop) const {
-    
-    return trangThai == "Dang su dung" 
-        && !lop.thucHanh();
+
+    return trangThai == "Dang su dung"
+           && !lop.thucHanh();
 }
 
 // Phong may chi nhan lop thuc hanh
@@ -134,7 +143,7 @@ inline bool PhongMay::phuHopVoi(
     const LopHocPhan& lop) const {
 
     return trangThai == "Dang su dung"
-        && lop.thucHanh();
+           && lop.thucHanh();
 }
 
 // Phong thi nghiem chi nhan lop thuc hanh
@@ -142,7 +151,7 @@ inline bool PhongThiNghiem::phuHopVoi(
     const LopHocPhan& lop) const {
 
     return trangThai == "Dang su dung"
-        && lop.thucHanh();
+           && lop.thucHanh();
 }
 
 #endif
