@@ -62,7 +62,7 @@ public:
         if (siSo <= 0 || siSo > phong.sucChua())
             return false;
 
-        // Kiem tra loai phong phu hop
+        // Kiem tra loai phong va trang thai
         if (!phong.phuHopVoi(*this))
             return false;
 
@@ -125,5 +125,33 @@ public:
         return "Lop thuc hanh";
     }
 };
+
+// ========================================
+// 4. KIEM TRA LOAI PHONG PHU HOP
+// ========================================
+
+// Phong ly thuyet chi nhan lop ly thuyet
+inline bool PhongLyThuyet::phuHopVoi(
+    const LopHocPhan& lop) const {
+
+    return trangThai == "Dang su dung"
+           && !lop.thucHanh();
+}
+
+// Phong may chi nhan lop thuc hanh
+inline bool PhongMay::phuHopVoi(
+    const LopHocPhan& lop) const {
+
+    return trangThai == "Dang su dung"
+           && lop.thucHanh();
+}
+
+// Phong thi nghiem chi nhan lop thuc hanh
+inline bool PhongThiNghiem::phuHopVoi(
+    const LopHocPhan& lop) const {
+
+    return trangThai == "Dang su dung"
+           && lop.thucHanh();
+}
 
 #endif
