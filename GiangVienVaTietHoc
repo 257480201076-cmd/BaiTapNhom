@@ -53,14 +53,14 @@ public:
   int getThu() const { return thu; }
   int getTiet() const { return tiet;}
 
-  bool operator==(TietHoc t) {
+  bool operator==(const TietHoc& t) const {
       if (thu == t.thu && tiet == t.tiet)
           return true;
       else
           return false;
   }
 
-  bool operator<(TietHoc t) {
+  bool operator<(const TietHoc& t)  {
       if (thu < t.thu)
           return true;
       if (thu == t.thu && tiet < t.tiet)
