@@ -1,109 +1,129 @@
-#include<iostream>
-#include<string>
+#ifndef LOPHOCPHAN_H
+#define LOPHOCPHAN_H
+
+#include <iostream>
+#include <string>
+#include <vector>
+
+#include "GiangVien_TietHoc.h"
+#include "PhongHoc.h"
+
 using namespace std;
+
+// ========================================
+// 1. LOP TRUU TUONG LOP HOC PHAN
+// ========================================
+
 class LopHocPhan {
 protected:
-	string maLop;
-	string tenLop;
-	string maGV;
-	int siSo;
-	int tiet;
+    string maLop;
+    string tenLop;
+    string maGV;
+    int siSo;
+    vector<TietHoc> dsTiet;
+
 public:
-	LopHocPhan(string ma, string ten, string gv, int ss, int t) {
-		maLop = ma;
-		tenLop = ten;
-		maGV = gv;
-		siSo = ss;
-		tiet = t;
-	}
-	virtual bool thucHanh() const = 0;
-	
-	template <class T>
-	bool kiemTraXep(const T& phong) const{
-		if (siSo <= phong.getSucChua() &&
-			phong.phuHop(thucHanh())) {
-				return true;
-			}
-			return false;
-	}
-	void hienthi(){
-		cout << "Ma lop: " << maLop << endl;
-		cout << "Ten lop: " << tenLop << endl;
-		cout << " Ma giang vien: " << maGV << endl;
-		cout << "Si so: " << siSo << endl;
-		cout << "Tiet hoc: " << tiet << endl;
-	}
+    // Ham tao
+    LopHocPhan(string ma, string ten, string gv,
+               int ss, const vector<TietHoc>& dt)
+        : maLop(ma), tenLop(ten), maGV(gv),
+          siSo(ss), dsTiet(dt) {}
+
+    // Cac ham lay thong tin
+    string getMaLop() const {
+        return maLop;
+    }
+
+    string getTenLop() const {
+        return tenLop;
+    }
+
+    string getMaGV() const {
+        return maGV;
+    }
+
+    int getSoSV() const {
+        return siSo;
+    }
+
+    const vector<TietHoc>& getDsTiet() const {
+        return dsTiet;
+    }
+
+    // Ham ao thuan tuy
+    virtual bool thucHanh() const = 0;
+
+    virtual string loaiLop() const = 0;
+
+    // Template Method: kiem tra xep lich
+    bool kiemTraXep(const PhongHoc& phong) const {
+
+        // Kiem tra suc chua
+        if (siSo <= 0 || siSo > phong.sucChua())
+            return false;
+
+        // Kiem tra loai phong phu hop
+        if (!phong.phuHopVoi(*this))
+            return false;
+
+        return true;
+    }
+
+    // Hien thi thong tin lop hoc phan
+    virtual void hienthi() const {
+        cout << "\nMa lop: " << maLop;
+        cout << "\nTen lop: " << tenLop;
+        cout << "\nMa giang vien: " << maGV;
+        cout << "\nSi so: " << siSo;
+        cout << "\nLoai lop: " << loaiLop();
+
+        cout << "\nDanh sach tiet hoc kha dung:\n";
+
+        for (const auto& t : dsTiet) {
+            t.hienThi();
+        }
+    }
+
+    // Ham huy ao
+    virtual ~LopHocPhan() {}
 };
+
+// ========================================
+// 2. LOP HOC PHAN LY THUYET
+// ========================================
 
 class LopLyThuyet : public LopHocPhan {
 public:
-	LopLyThuyet(string ma, string ten, string gv, int ss, int t)
-		: LopHocPhan(ma, ten, gv, ss, t) {
-	}
-	
-	bool thucHanh() const override {
-		return false;
-	}
+    LopLyThuyet(string ma, string ten, string gv,
+                int ss, const vector<TietHoc>& dt)
+        : LopHocPhan(ma, ten, gv, ss, dt) {}
+
+    bool thucHanh() const override {
+        return false;
+    }
+
+    string loaiLop() const override {
+        return "Lop ly thuyet";
+    }
 };
+
+// ========================================
+// 3. LOP HOC PHAN THUC HANH
+// ========================================
+
 class LopThucHanh : public LopHocPhan {
 public:
-	LopThucHanh(string ma, string ten, string gv, int ss, int t)
-		: LopHocPhan(ma, ten, gv, ss, t) {
-	}
-	
-	bool thucHanh() const override {
-		return true;
-	}
+    LopThucHanh(string ma, string ten, string gv,
+                int ss, const vector<TietHoc>& dt)
+        : LopHocPhan(ma, ten, gv, ss, dt) {}
+
+    bool thucHanh() const override {
+        return true;
+    }
+
+    string loaiLop() const override {
+        return "Lop thuc hanh";
+    }
 };
-int main() {
-	string ma, ten, gv;
-	int ss, tiet;
-	
-	cout << "===== NHAP LOP LY THUYET =====" << endl;
-	
-	cout << "Nhap ma lop: ";
-	cin >> ma;
-	
-	cout << "Nhap ten lop: ";
-	cin.ignore();
-	getline(cin, ten);
-	
-	cout << "Nhap ma giang vien: ";
-	cin >> gv;
-	
-	cout << "Nhap si so: ";
-	cin >> ss;
-	
-	cout << "Nhap tiet hoc: ";
-	cin >> tiet;
-	
-	LopLyThuyet lt(ma, ten, gv, ss, tiet);
-		
-	cout << "===== LOP THUC HANH =====" << endl;
-	
-	cout << "Nhap ma lop: ";
-	cin >> ma;
-	
-	cout << "Nhap ten lop: ";
-	cin.ignore();
-	getline(cin, ten);
-	
-	cout << "Nhap ma giang vien: ";
-	cin >> gv;
-	
-	cout << "Nhap si so: ";
-	cin >> ss;
-	
-	cout << "Nhap tiet hoc: ";
-	cin >> tiet;
-	
-	LopThucHanh th(ma, ten, gv, ss, tiet);
-	
-	cout << "\n===== LOP LY THUYET =====" << endl;
-	lt.hienthi();
-	
-	cout << "\n===== LOP THUC HANH =====" << endl;
-	th.hienthi();
-	
-	return 0;
-}
+
+#endif
