@@ -49,7 +49,7 @@ public:
 
     string getHoTen() const { return hoTen; }
 
-    string getBoMon() const { return boMon }
+    string getBoMon() const { return boMon; }
 
     void hienThi() const {
         cout << "Ma giang vien: " << maGV << endl;
