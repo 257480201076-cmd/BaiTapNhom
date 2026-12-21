@@ -9,9 +9,9 @@
 #include "LopHocPhan.h"
 #include "GiangVien_TietHoc.h"
 using namespace std;
-// ========================================
+// =======================================
 // 1. LOP LUU KET QUA XEP LICH
-// ========================================
+// =======================================
 struct LichHoc {
     const LopHocPhan* lop;
     const PhongHoc* phong;
